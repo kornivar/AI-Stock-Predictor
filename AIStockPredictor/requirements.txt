@@ -1,0 +1,8 @@
+pandas
+matplotlib
+yfinance
+torch
+numpy
+chronos-forecasting
+uvicorn[standard]
+fastapi[standard]
