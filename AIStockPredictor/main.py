@@ -144,12 +144,19 @@
 #     main()
 
 from fastapi import FastAPI
+from endpoints import router
+
 app = FastAPI(
-    title="Chronos-t5-small Demo API",
-    description="Chronos-t5-small Demo API",
-    version="1.0,0",
+    title="Stock Predictor API",
+    description="API for stock price prediction using Chronos-T5",
+    version="1.0.0"
 )
+
+app.include_router(router)
+
 
 @app.get("/")
 def root():
-    return {"message": "Chronos-t5-small Demo API is running"}
+    return {
+        "message": "Stock Predictor API is running"
+    }
