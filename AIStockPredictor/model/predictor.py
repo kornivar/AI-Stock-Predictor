@@ -86,10 +86,10 @@ def evaluate_model(data, prediction_length=10):
     )
 
     return {
-        "actual": actual_values,
-        "predicted": predicted_values,
-        "mae": mae,
-        "rmse": rmse,
-        "train_data": train_data,
-        "test_dates": data["Date"].iloc[-prediction_length:]
+        "actual": actual_values.tolist(),
+        "predicted": predicted_values.tolist(),
+        "mae": float(mae),
+        "rmse": float(rmse),
+        "train_data": train_data.tolist(),
+        "test_dates": data["Date"].iloc[-prediction_length:].dt.strftime("%Y-%m-%d").tolist()
     }

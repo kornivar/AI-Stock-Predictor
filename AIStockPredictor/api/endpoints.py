@@ -1,4 +1,3 @@
-
 import pandas as pd
 
 from fastapi import APIRouter, HTTPException
@@ -99,7 +98,6 @@ def create_chart(plot_function, *args):
         )
 
 # ============================================================
-
 
 
 @router.get("/companies")

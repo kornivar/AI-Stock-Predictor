@@ -1,0 +1,200 @@
+﻿
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Stock Predictor</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="logo">
+            Stock<span>Predictor</span>
+        </div>
+
+        <div class="header-info">
+            AI Stock Forecasting
+        </div>
+    </header>
+
+
+    <main class="container">
+
+        <section class="page-title">
+            <h1>Stock Market Dashboard</h1>
+            <p>Historical stock data and AI-powered predictions</p>
+        </section>
+
+
+        <!-- Company selection -->
+
+        <section class="company-section">
+
+            <label for="companySelect">Select company</label>
+
+            <select id="companySelect">
+                <option value="AAPL">Apple (AAPL)</option>
+                <option value="MSFT">Microsoft (MSFT)</option>
+                <option value="NVDA">NVIDIA (NVDA)</option>
+            </select>
+
+        </section>
+
+
+        <!-- Stock information -->
+
+        <section class="stock-info">
+
+            <div class="info-card">
+                <p class="info-label">Company</p>
+                <h2 id="companyName">Apple</h2>
+            </div>
+
+            <div class="info-card">
+                <p class="info-label">Ticker</p>
+                <h2 id="ticker">AAPL</h2>
+            </div>
+
+            <div class="info-card">
+                <p class="info-label">Historical records</p>
+                <h2 id="recordCount">--</h2>
+            </div>
+
+            <div class="info-card">
+                <p class="info-label">Prediction period</p>
+                <h2>30 days</h2>
+            </div>
+
+        </section>
+
+
+        <!-- Charts -->
+
+        <section class="chart-section">
+
+            <div class="section-header">
+                <div>
+                    <h2>Stock Price Chart</h2>
+                    <p>Historical data and predicted prices</p>
+                </div>
+            </div>
+
+
+            <div class="chart-buttons">
+
+                <button class="chart-button active" data-chart="history">
+                    Historical
+                </button>
+
+                <button class="chart-button" data-chart="prediction">
+                    Prediction
+                </button>
+
+                <button class="chart-button" data-chart="combined">
+                    Combined
+                </button>
+
+            </div>
+
+
+            <div class="chart-container" id="chartContainer">
+
+                <div class="chart-placeholder">
+                    <div class="chart-icon">📈</div>
+
+                    <h3>Stock chart</h3>
+
+                    <p>
+                        Select a chart type to display stock data.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Prediction -->
+
+        <section class="prediction-section">
+
+            <div class="section-header">
+                <div>
+                    <h2>AI Prediction</h2>
+                    <p>Expected stock prices for the next 30 days</p>
+                </div>
+
+                <button id="predictionButton" class="primary-button">
+                    Generate prediction
+                </button>
+            </div>
+
+
+            <div class="prediction-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Day</th>
+                            <th>Predicted price</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="predictionTable">
+
+                        <tr>
+                            <td colspan="2" class="empty-message">
+                                No predictions available
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- Accuracy -->
+
+        <section class="accuracy-section">
+
+            <div class="section-header">
+                <div>
+                    <h2>Model Accuracy</h2>
+                    <p>Evaluate the prediction model</p>
+                </div>
+
+                <button id="accuracyButton" class="secondary-button">
+                    Test accuracy
+                </button>
+            </div>
+
+            <div id="accuracyResult" class="accuracy-result">
+                Accuracy results will appear here.
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer class="footer">
+        <p>Stock Predictor &copy; 2026</p>
+        <p>Powered by Chronos-T5 and Hugging Face</p>
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>

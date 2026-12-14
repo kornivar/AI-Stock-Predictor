@@ -20,7 +20,7 @@ def plot_history(data, company_name):
     plt.legend()
     plt.grid(True)
     plt.tight_layout()
-    plt.show()
+    # plt.show()
 
 
 def get_future_dates(data, prediction):
@@ -54,7 +54,7 @@ def plot_prediction(data, prediction, company_name):
     plt.legend()
     plt.grid(True)
     plt.tight_layout()
-    plt.show()
+    # plt.show()
 
 
 def plot_combined(data, prediction, company_name):
@@ -109,7 +109,7 @@ def plot_combined(data, prediction, company_name):
     plt.legend()
     plt.grid(True)
     plt.tight_layout()
-    plt.show()
+    # plt.show()
 
 
 def show_accuracy_test(data, company_name):
@@ -171,7 +171,7 @@ def show_accuracy_test(data, company_name):
         plt.legend()
         plt.grid(True)
         plt.tight_layout()
-        plt.show()
+        # plt.show()
 
     except Exception as error:
         print(f"Accuracy test error: {error}")
