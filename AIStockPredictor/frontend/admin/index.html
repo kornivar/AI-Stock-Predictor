@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Predictor API Admin</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+    <header>
+        <div>
+            <h1>Stock Predictor API</h1>
+            <p>API Testing Dashboard</p>
+        </div>
+        <span class="status" id="serverStatus">Not checked</span>
+    </header>
+
+    <main>
+        <section class="panel">
+            <h2>Server Configuration</h2>
+
+            <div class="server-row">
+                <input
+                    type="text"
+                    id="baseUrl"
+                    placeholder="http://127.0.0.1:8000"
+                >
+                <button id="checkServer">Check server</button>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>Request Builder</h2>
+
+            <div class="request-row">
+                <select id="method">
+                    <option value="GET">GET</option>
+                    <option value="POST">POST</option>
+                    <option value="PUT">PUT</option>
+                    <option value="PATCH">PATCH</option>
+                    <option value="DELETE">DELETE</option>
+                </select>
+
+                <input
+                    type="text"
+                    id="endpoint"
+                    placeholder="/stocks/AAPL/prediction"
+                >
+
+                <button id="sendRequest">Send</button>
+            </div>
+
+            <label for="requestBody">Request Body (JSON)</label>
+            <textarea
+                id="requestBody"
+                placeholder='{ "example": "value" }'
+            ></textarea>
+
+            <div class="presets">
+                <h3>Quick Endpoints</h3>
+
+                <button class="preset" data-method="GET"
+                    data-path="/companies">Companies</button>
+
+                <button class="preset" data-method="GET"
+                    data-path="/stocks/AAPL/history">History</button>
+
+                <button class="preset" data-method="GET"
+                    data-path="/stocks/AAPL/prediction">Prediction</button>
+
+                <button class="preset" data-method="GET"
+                    data-path="/stocks/AAPL/chart/history">History Chart</button>
+
+                <button class="preset" data-method="GET"
+                    data-path="/stocks/AAPL/chart/prediction">Prediction Chart</button>
+
+                <button class="preset" data-method="GET"
+                    data-path="/stocks/AAPL/chart/combined">Combined Chart</button>
+
+                <button class="preset" data-method="GET"
+                    data-path="/stocks/AAPL/accuracy">Accuracy</button>
+
+                <button class="preset" data-method="POST"
+                    data-path="/stocks/AAPL/update">Update Stock</button>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>Response</h2>
+
+            <div class="response-info">
+                <span>Status: <strong id="responseStatus">-</strong></span>
+                <span>Time: <strong id="responseTime">-</strong></span>
+            </div>
+
+            <div id="responseContent" class="response-content">
+                <p class="placeholder">
+                    Send a request to see the response.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        Stock Predictor API Testing Interface
+    </footer>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

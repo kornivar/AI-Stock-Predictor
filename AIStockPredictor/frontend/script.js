@@ -328,12 +328,6 @@ chartButtons.forEach(button => {
 });
 
 
-predictionButton.addEventListener(
-    "click",
-    generatePrediction
-);
-
-
 accuracyButton.addEventListener(
     "click",
     testAccuracy
