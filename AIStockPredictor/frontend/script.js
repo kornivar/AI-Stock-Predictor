@@ -13,7 +13,6 @@ const recordCount = document.getElementById("recordCount");
 const chartContainer = document.getElementById("chartContainer");
 const chartButtons = document.querySelectorAll(".chart-button");
 
-const predictionButton = document.getElementById("predictionButton");
 const predictionTable = document.getElementById("predictionTable");
 
 const accuracyButton = document.getElementById("accuracyButton");
@@ -161,6 +160,19 @@ async function loadChart(chartType) {
         <p>Loading chart...</p>
     `;
 
+    // Clear previous prediction data
+    if (chartType === "history") {
+
+        predictionTable.innerHTML = `
+            <tr>
+                <td colspan="2" class="empty-message">
+                    Select Prediction or Combined to view forecasts
+                </td>
+            </tr>
+        `;
+
+    }
+
     try {
 
         const response = await apiRequest(endpoint);
@@ -182,6 +194,13 @@ async function loadChart(chartType) {
 
         chartContainer.appendChild(image);
 
+        // Automatically generate predictions
+        if (chartType === "prediction" || chartType === "combined") {
+
+            await generatePrediction();
+
+        }
+
     } catch (error) {
 
         chartContainer.innerHTML = `
@@ -190,6 +209,7 @@ async function loadChart(chartType) {
                 <p>${error.message}</p>
             </div>
         `;
+
     }
 }
 
@@ -199,9 +219,6 @@ async function loadChart(chartType) {
 // -----------------------------
 
 async function generatePrediction() {
-
-    predictionButton.disabled = true;
-    predictionButton.textContent = "Generating...";
 
     predictionTable.innerHTML = `
         <tr>
@@ -231,6 +248,7 @@ async function generatePrediction() {
             `;
 
             predictionTable.appendChild(row);
+
         });
 
     } catch (error) {
@@ -242,10 +260,8 @@ async function generatePrediction() {
                 </td>
             </tr>
         `;
-    }
 
-    predictionButton.disabled = false;
-    predictionButton.textContent = "Generate prediction";
+    }
 }
 
 
