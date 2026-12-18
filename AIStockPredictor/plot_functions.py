@@ -1,7 +1,7 @@
 import pandas as pd
 import matplotlib.pyplot as plt
 
-from model.predictor import evaluate_model
+from AIStockPredictor.model.predictor import evaluate_model
 
 def plot_history(data, company_name):
     plt.figure(figsize=(12, 6))

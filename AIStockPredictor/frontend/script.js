@@ -31,9 +31,16 @@ let currentChart = "history";
 
 async function apiRequest(endpoint) {
 
-    const response = await fetch(`${API_URL}${endpoint}`);
+    const response = await fetch(`${API_URL}${endpoint}`, {
+
+        headers: {
+            "Authorization": "Bearer sk_demo_client_123456789"
+        }
+
+    });
 
     if (!response.ok) {
+
         const error = await response.json();
 
         throw new Error(
